@@ -17,6 +17,7 @@
 | **场景编排、音频与特效（必读！）** | `remotion-markup` | 多场景切换、Connected Compositions、`@remotion/media` 音视频、`@remotion/effects` 质感特效、字体加载、Zod 参数化 |
 | **抽帧审片与最终导出** | `remotion-render` | 用 `--frames=...` 极速抽审片锚点帧；用户明确要求导出时再执行 `npx remotion render [id] out/video.mp4` |
 | **按需扩展能力** | `remotion-captions` / `remotion-elements` / `remotion-maps` / `remotion-multimedia` | 字幕卡点、现成动效组件库、地理路径动画、媒体信息探测 |
+| **3D 建模与 3D 镜头** | [Sculta 3D 指南](./sculta-3d.md) + `remotion-markup/3d.md` | 用 `wrong-nebula/sculta` 零 GPU 生成 `.glb` / 3D 静帧 `.png` / 工程蓝图 `.svg`，接入 `@remotion/three` `<ThreeCanvas>`（严格用 `useCurrentFrame()`，禁用 `useFrame()`） |
 
 ---
 

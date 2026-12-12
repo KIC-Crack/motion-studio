@@ -21,6 +21,7 @@
   - **定稿期（Final）**：一键切换 **MiniMax / 豆包语音 / Qwen3-TTS**（也向下兼容本地 Voice Studio 与任意 OpenAI 兼容网关）覆写同名 `.mp3`，Remotion 零路径改动；
   - **全档位自带 SHA-256 增量缓存 + 多线程并发**，改 1 句只重跑 1 句，并自动用 `ffprobe` 算出 Remotion 精确帧数。
 - **Remotion Studio 极速可视化微调**：全面接入 Remotion Skill 套件（`remotion-interactivity`、`remotion-markup`、`remotion-studio`、`remotion-render`），默认输出内联文案/样式/动画的 `<Interactive.*>` 组件与基于 `fps` 的独立轨道——改字、换色、挪位置或调 0.2 秒停顿，直接在 Studio 里几秒手改并写回源码，且严格保留用户手调改动。
+- **零 Blender 3D 建模管线（`wrong-nebula/sculta`）**：需要 3D 产品模型、机械/结构隐喻或工程蓝图时，直接调用纯 Rust 无头引擎 `sculta-3d`（支持 MCP 与 `scripts/sculta_build.py` 带缓存构建），一次产出水密 `.glb`（接入 Remotion `<ThreeCanvas>`）、零 GPU 四视图 `.png` 预检图与 3 视图正交工程蓝图 `.svg`。
 - **省 Token 作品级视觉评审闭环**：通过 `npx remotion render --frames=...` 只渲染 6–16 个关键锚点帧拼成 1–2 张接触表，集中评审**表现手法与主题契合度（30）、全片视觉连贯性（25）、作品整体吸引力（25）、风格辨识度（20）**。
 
 ---
@@ -88,6 +89,7 @@ pip install edge-tts
 | `scripts/extract_ref_frames.py` | 对参考视频按间隔抽帧生成接触表与粗切点 `scene_cuts.json` | `python scripts/extract_ref_frames.py --video refs/ref.mp4 --out-dir build/ref_analysis --interval 1.0` |
 | `scripts/tts_generate.py` | 两档多引擎并发配音（`draft` 免费 `edge-tts` / `final` MiniMax・豆包・Qwen3・VoiceStudio），带 SHA-256 增量缓存与 Remotion 帧数清单 | 草稿：`python scripts/tts_generate.py --mode draft --script audio/vo_script.json --out-dir public/audio/vo --fps 30`<br/>终版：`python scripts/tts_generate.py --mode final --provider minimax --script audio/vo_script.json --out-dir public/audio/vo --fps 30` |
 | `scripts/remotion_preview.py` | 调用 `npx remotion render --frames=...` 只渲染关键锚点帧，并自动拼成 1–2 张接触表用于审片 | `python scripts/remotion_preview.py --project-dir . --composition MainVideo --times "1.5,6.0,14.5,24.0" --fps 30` |
+| `scripts/sculta_build.py` | 调用 `wrong-nebula/sculta`（`sculta-3d`）带缓存编译 `.sculta` 为水密 `.glb`、四视图 `.png` 与工程蓝图 `.svg`，附 `--strict --critique` 几何质检 | `python scripts/sculta_build.py --input models/hero.sculta --out-glb public/models/hero.glb --draw public/assets/blueprints/hero.svg --unit mm` |
 
 ---
 
@@ -102,6 +104,7 @@ motion-studio/
 │   ├── editorial-principles.md           # 知识/故事共用创作 7 大原则
 │   ├── motion-studio-rules.md            # Remotion 确定性与通用工艺基线
 │   ├── remotion-production.md            # Remotion Skill 协同与 Studio 可编辑铁律
+│   ├── sculta-3d.md                      # wrong-nebula/sculta 3D 建模与 Remotion ThreeCanvas 集成
 │   ├── tts-pipeline.md                   # 两档极速配音管线（edge-tts 草稿 + 云端终版）
 │   ├── sound-and-beat.md                 # BPM 节拍轨 & 语流情绪轨混音规范
 │   ├── reference-analysis.md             # 参考视频 7 维风格语法拆解
@@ -117,5 +120,6 @@ motion-studio/
 └── scripts/
     ├── extract_ref_frames.py             # 参考视频抽帧与切点检测
     ├── tts_generate.py                   # 两档多引擎并发配音与增量缓存脚本
-    └── remotion_preview.py               # Remotion 锚点抽帧与接触表拼图
+    ├── remotion_preview.py               # Remotion 锚点抽帧与接触表拼图
+    └── sculta_build.py                   # Sculta 3D 资产构建脚本（GLB / PNG / SVG + 缓存）
 ```

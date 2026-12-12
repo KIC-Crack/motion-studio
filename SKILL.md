@@ -8,9 +8,10 @@ description: >-
   (3) Cinematic Narrative Storytelling. Features a mandatory pre-brief Grill Me creative interview,
   content-driven style derivation in the Director's Brief, two-stage fast TTS (free concurrent
   edge-tts drafts + one-command cloud final upgrade via MiniMax/Doubao/Qwen3-TTS or Voice Studio),
+  headless 3D modeling via `wrong-nebula/sculta` (`sculta-3d` -> GLB/PNG/SVG into Remotion `<ThreeCanvas>`),
   Studio-editable interactive Remotion compositions, and a token-efficient holistic visual critique loop.
   当用户要求制作产品发布/品牌动效短片、知识科普/思想观点视频（Video Essay）、或叙事故事类动态图形视频，
-  并使用 Grill Me 前置拷问对齐 + Remotion & Remotion Studio 实时可视化微调 + 两档极速配音（edge-tts 草稿 / 云端终版）+ 作品级视觉评审闭环出片时触发此 Skill。
+  并使用 Grill Me 前置拷问对齐 + Remotion & Remotion Studio 实时可视化微调 + 两档极速配音 + Sculta 3D 建模 + 作品级视觉评审闭环出片时触发此 Skill。
 ---
 
 # Motion Studio：三分支 Remotion 工程化视频生产工作流（Harness）
@@ -46,11 +47,13 @@ description: >-
 <project>/
 ├── brand-spec.md 或 visual-world.md  # 按分支选用：商业品牌规范 / 推导落地的视觉世界观
 ├── public/                           # Remotion 静态资产（staticFile() 读取，Studio 实时播放）
-│   ├── assets/                       # Logo、UI 截图、配图、本地字体
+│   ├── assets/                       # Logo、UI 截图、配图、Sculta 蓝图 SVG / 3D 静帧、本地字体
+│   ├── models/                       # 可选：Sculta 导出的水密 .glb 3D 模型（供 <ThreeCanvas> 加载）
 │   └── audio/
 │       ├── vo/                       # 逐句旁白 .mp3（草稿/终版同名无缝替换）+ vo_manifest.json
 │       ├── bgm.*                     # 背景音乐
 │       └── sfx/                      # 音效与环境音
+├── models/                           # 可选：Sculta-Pipe 3D 源码（*.sculta）
 ├── audio/
 │   └── vo_script.json                # 分镜/分段旁白脚本（含 draft / final 音色配置）
 ├── refs/                             # 可选：参考视频
@@ -62,6 +65,7 @@ description: >-
 │   ├── ref_analysis/                 # 可选：参考片接触表与 style_grammar.md
 │   ├── grill_alignment.md            # Grill Me 前置拷问对齐结论
 │   ├── directors_brief.md            # 导演简报（内容五维风格推导 + 分镜 + 评审锚点）
+│   ├── 3d_preview/                   # 可选：Sculta 四视图预检 PNG 与 sculta_manifest.json
 │   ├── preview/                      # Remotion --frames 锚点帧与接触表
 │   └── critique_round_*.md           # 作品级视觉评审记录
 └── out/
@@ -132,9 +136,10 @@ python ./scripts/tts_generate.py --mode draft --script audio/vo_script.json --ou
 
 **严格按 [Remotion 制作指南](./references/remotion-production.md) 加载本机对应的 Remotion Skill 执行**：
 
-1. **脚手架初始化**：加载 `remotion-create` 创建项目（如已有 Remotion 项目则跳过并先读取现有代码，**保留用户修改**）；按需用 `npx remotion add` 安装 `@remotion/media`、`@remotion/effects`、`@remotion/paths`、`@remotion/shapes`、`@remotion/google-fonts` 等包。
+1. **脚手架初始化**：加载 `remotion-create` 创建项目（如已有 Remotion 项目则跳过并先读取现有代码，**保留用户修改**）；按需用 `npx remotion add` 安装 `@remotion/media`、`@remotion/effects`、`@remotion/paths`、`@remotion/shapes`、`@remotion/google-fonts`、`@remotion/three` 等包。
 2. **立刻拉起 Remotion Studio**：加载 `remotion-studio`，在开始写镜头前就启动 `npx remotion studio`（有内嵌浏览器可用 `--no-open`），让用户实时看到每一幕并随时干预。
-3. **编写 Studio 可直接微调的场景与音轨**：加载 `remotion-interactivity` 与 `remotion-markup`（如涉及字幕/组件库/地图，按需加载 `remotion-captions` / `remotion-elements` / `remotion-maps`）：
+3. **3D 建模与资产生成（仅当导演简报需要 3D 物件/蓝图时）**：按 [Sculta 3D 建模指南](./references/sculta-3d.md) 优先调用 Sculta MCP 或运行 `scripts/sculta_build.py`，用 `wrong-nebula/sculta` 生成水密 `.glb`（放入 `public/models/`）、四视图预检 `.png` 与可选工程蓝图 `.svg`，再按 `remotion-markup/3d.md` 接入 `<ThreeCanvas>`（严禁使用 `useFrame()`，必须由 `useCurrentFrame()` 驱动）。
+4. **编写 Studio 可直接微调的场景与音轨**：加载 `remotion-interactivity` 与 `remotion-markup`（如涉及字幕/组件库/地图，按需加载 `remotion-captions` / `remotion-elements` / `remotion-maps`）：
    - 文字、卡片、路径用 `<Interactive.Div name="...">` / `<Interactive.Path name="...">`，**内联文案、内联样式、内联 `interpolate()`**，用 `translate`/`scale`/`rotate` 替代 `transform`；
    - 在 `src/Root.tsx` 中内联 `<Composition>` 元数据与 `defaultProps`（可配 Zod `schema` 暴露全局配色/文案控项）；
    - 将旁白（`staticFile('audio/vo/s01.mp3')`）、BGM、SFX 作为独立 `<Sequence><Audio ... /></Sequence>` 排入时间轴，方便 Studio 内直接听音拖拽对齐。
