@@ -34,7 +34,7 @@
    - 位置、缩放、旋转必须用 **`translate`、`scale`、`rotate`** 独立 CSS 属性，**禁用 `transform: ...`**；
    - 动画用内联 `interpolate(frame, [0, 1 * fps], ...)` 直接写在属性上（缩放建议带 `output: 'perceptual-scale'`），不要先算成变量再传进去。
 4. **镜头时间轴可直接在 Studio 拖拽裁剪**
-   - 用 `const { fps } = useVideoConfig()` 在 JSX 节点上写 `from={...}` 与 `durationInFrames={...}`（如 `from={4 * fps}`），每段场景、每条 Voice Studio 旁白 `<Audio>`、每条音效都有独立可拖拽的 JSX 轨道节点；
+   - 用 `const { fps } = useVideoConfig()` 在 JSX 节点上写 `from={...}` 与 `durationInFrames={...}`（如 `from={4 * fps}`），每段场景、每条旁白 `<Audio>`、每条音效都有独立可拖拽的 JSX 轨道节点；
    - 复杂多幕作品善用 **Connected Compositions**，让每一幕既能在总时间轴整体预览，又能点进去单独微调内部节奏。
 5. **Composition 元数据与 `defaultProps` 内联 + Zod Schema（高层一键改参数）**
    - 在 `src/Root.tsx` 中内联写出 `id`、`width`、`height`、`fps`、`durationInFrames`、`defaultProps`（不抽常量、不做 `as Props` 类型断言），并可配合 Zod `schema` 暴露整片配色/全局节奏等右侧栏控制项。
@@ -47,7 +47,7 @@
 
 ## 三、资产与内容衍生质感在 Remotion 中的落地
 
-- **统一放进 `public/`**：所有真实品牌 Logo/UI 截图、Voice Studio 生成的逐句 `.wav` 旁白（`public/audio/vo/`）、BGM（`public/audio/bgm.*`）、SFX（`public/audio/sfx/`）全部放入 `public/`，代码中统一通过 `staticFile('...')` 引用，保证 Remotion Studio 实时带声播放。
+- **统一放进 `public/`**：所有真实品牌 Logo/UI 截图、由 `tts_generate.py` 生成的逐句 `.mp3` 旁白（`public/audio/vo/`，草稿与终版同名无缝替换）、BGM（`public/audio/bgm.*`）、SFX（`public/audio/sfx/`）全部放入 `public/`，代码中统一通过 `staticFile('...')` 引用，保证 Remotion Studio 实时带声播放。
 - **用 `@remotion/effects` 落地导演简报推导出的专属风格**：
   - 纸质/编辑部肌理 → `paper()`、`noise()`、`halftone()`、`vignette()`
   - 电影暗房/胶片/情绪光影 → `colorCorrection()`、`curves()`、`lut()`、`lightLeak()`、`vignette()`、`radialProgressiveBlur()`

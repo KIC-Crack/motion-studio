@@ -9,7 +9,7 @@
 - **Remotion Composition ID**：`<e.g. MainVideo>`（每幕可按需拆为 Connected Composition 便于在 Studio 独立微调）
 - **时间轴驱动模式**：
   - `product-launch`：BPM 节拍驱动（`BPM = 120`，30fps 下单拍 `15` 帧 / 60fps 下单拍 `30` 帧）
-  - `knowledge-essay` / `storytelling`：Voice Studio 语流驱动（基于 `public/audio/vo/vo_manifest.json` 实测帧数 + 呼吸留白）
+  - `knowledge-essay` / `storytelling`：旁白语流驱动（基于 `public/audio/vo/vo_manifest.json` 实测帧数 + 呼吸留白；草稿期 `edge-tts` 测轴，终版一键升级）
 - **总时长**：`<e.g. 60.0s>`
 - **资产/风格文档**：`brand-spec.md`（商业分支）或由下方第 3 节推导沉淀的 `visual-world.md`（知识/故事分支）
 - **前置拷问对齐依据**：`build/grill_alignment.md`（必读：承接 Grill Me 拍板的主体、取舍、情感底色与风格方向）
@@ -35,7 +35,7 @@
 3. **论证/叙事结构特征**：内容结构是单线因果递进、双边反差对照、层层剥茧悬疑、时间流变还是心理独白？
    - *推导出的空间组织与剪辑语言*：`<例如：同画布漫游演化 / 分屏对照 / 远中特景别推进 / 蒙太奇拼贴>`
 4. **作者姿态与声画分工**：作者是像科学家、说书人、评论家还是老友在说话？屏幕文字应该极简克制、成为雕塑感主角，还是仅作手写批注？
-   - *推导出的排版气质与文字密度*：`<字体性格、文案克制边界与 Voice Studio 语态配合>`
+   - *推导出的排版气质与文字密度*：`<字体性格、文案克制边界与旁白语态配合>`
 5. **本片专属风格定调（Bespoke Style Thesis）**：
    - **一句话定义本片视觉风格**：`<用具体画面语言命名并定义这套专属风格>`
    - **为什么这段内容非用这套风格不可**：`<2–3 句论证：它如何放大主体、建立连贯性并抓住观众？>`

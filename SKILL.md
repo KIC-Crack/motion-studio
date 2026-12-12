@@ -6,18 +6,19 @@ description: >-
   `remotion-markup`, `remotion-render`) with three specialized creative branches:
   (1) Product Launch & Brand Motion Graphics, (2) Knowledge, Ideas & Video Essays, and
   (3) Cinematic Narrative Storytelling. Features a mandatory pre-brief Grill Me creative interview,
-  content-driven style derivation in the Director's Brief, Voice Studio narration/cloning,
-  Studio-editable interactive Remotion compositions for instant visual tweaks, and a
-  token-efficient holistic visual critique loop.
+  content-driven style derivation in the Director's Brief, two-stage fast TTS (free concurrent
+  edge-tts drafts + one-command cloud final upgrade via MiniMax/Doubao/Qwen3-TTS or Voice Studio),
+  Studio-editable interactive Remotion compositions, and a token-efficient holistic visual critique loop.
   当用户要求制作产品发布/品牌动效短片、知识科普/思想观点视频（Video Essay）、或叙事故事类动态图形视频，
-  并使用 Grill Me 前置拷问对齐 + Remotion & Remotion Studio 实时可视化微调 + Voice Studio 配音 + 作品级视觉评审闭环出片时触发此 Skill。
+  并使用 Grill Me 前置拷问对齐 + Remotion & Remotion Studio 实时可视化微调 + 两档极速配音（edge-tts 草稿 / 云端终版）+ 作品级视觉评审闭环出片时触发此 Skill。
 ---
 
 # Motion Studio：三分支 Remotion 工程化视频生产工作流（Harness）
 
 核心理念：
 1. **内容决定风格**：先选创作分支，在写导演简报和定风格之前先过 **Grill Me 前置拷问**，由内容本身生长出专属视觉风格；
-2. **Remotion Studio 实时可微调**：视频工程制作、实时预览与渲染全面使用本机 **Remotion Skill 套件**，默认按 `remotion-interactivity` 编写可在 **Remotion Studio 里直接双击改字、换色、拖拽位置与时间轴**的交互组件，彻底告别“小改一次等半天”。
+2. **两档极速配音**：草稿期用免费并发 **`edge-tts`**（2–4 秒铺好整片时间轴），文案与镜头定稿后再一键切换 **MiniMax / 豆包 / Qwen3-TTS**（亦兼容本地 Voice Studio）覆盖同名音频升级终版，内置 SHA-256 增量缓存；
+3. **Remotion Studio 实时可微调**：视频工程全面使用本机 **Remotion Skill 套件**，默认按 `remotion-interactivity` 编写可在 **Remotion Studio 里直接双击改字、换色、拖拽位置与时间轴**的交互组件。
 
 ---
 
@@ -28,8 +29,8 @@ description: >-
 | 分支 ID | 适用内容 | 时间轴驱动 | 视觉设定模板 | 必读指南（按需加载） |
 | :--- | :--- | :--- | :--- | :--- |
 | **`product-launch`** | 产品发布片、UI 展示、品牌宣传、高能商业短片（15–60s） | **BPM 节拍驱动** | [brand-spec.template.md](./resources/brand-spec.template.md) | [产品发布分支](./references/branches/product-launch.md) |
-| **`knowledge-essay`** | 知识科普、技术/商业原理、思维模型、观点与思想表达 | **Voice Studio 语流驱动** | [visual-world.template.md](./resources/visual-world.template.md) | [共用创作原则](./references/editorial-principles.md) + [知识思想分支](./references/branches/knowledge-essay.md) |
-| **`storytelling`** | 人物/品牌故事、历史轶事、个人经历、寓言与情绪叙事短片 | **Voice Studio 语流与情绪驱动** | [visual-world.template.md](./resources/visual-world.template.md) | [共用创作原则](./references/editorial-principles.md) + [故事讲述分支](./references/branches/storytelling.md) |
+| **`knowledge-essay`** | 知识科普、技术/商业原理、思维模型、观点与思想表达 | **旁白语流驱动** | [visual-world.template.md](./resources/visual-world.template.md) | [共用创作原则](./references/editorial-principles.md) + [知识思想分支](./references/branches/knowledge-essay.md) |
+| **`storytelling`** | 人物/品牌故事、历史轶事、个人经历、寓言与情绪叙事短片 | **旁白语流与情绪驱动** | [visual-world.template.md](./resources/visual-world.template.md) | [共用创作原则](./references/editorial-principles.md) + [故事讲述分支](./references/branches/storytelling.md) |
 
 > **知识思想 & 故事讲述的 4 条底盘铁律**（完整 7 条见 [editorial-principles.md](./references/editorial-principles.md)）：
 > 1. 逻辑因果严密，但保留作者真实的个人情感底色与态度；
@@ -47,11 +48,11 @@ description: >-
 ├── public/                           # Remotion 静态资产（staticFile() 读取，Studio 实时播放）
 │   ├── assets/                       # Logo、UI 截图、配图、本地字体
 │   └── audio/
-│       ├── vo/                       # Voice Studio 逐句旁白 .wav + vo_manifest.json
+│       ├── vo/                       # 逐句旁白 .mp3（草稿/终版同名无缝替换）+ vo_manifest.json
 │       ├── bgm.*                     # 背景音乐
 │       └── sfx/                      # 音效与环境音
 ├── audio/
-│   └── vo_script.json                # 分镜/分段旁白脚本
+│   └── vo_script.json                # 分镜/分段旁白脚本（含 draft / final 音色配置）
 ├── refs/                             # 可选：参考视频
 ├── src/
 │   ├── Root.tsx                      # 内联 Composition 元数据、defaultProps 与 Zod schema
@@ -79,9 +80,9 @@ description: >-
 
 ### Phase 1：环境检查、立题与真实素材收集
 
-1. 检查工具：`node` / `npx`、`ffmpeg`、`ffprobe`、`python`；如需配音，校验 Voice Studio：
+1. 检查工具：`node` / `npx`、`ffmpeg`、`ffprobe`、`python`；如需配音，校验极速草稿引擎（`edge-tts`）：
    ```bash
-   python ./scripts/voice_studio_tts.py --health-only
+   python ./scripts/tts_generate.py --mode draft --health-only
    ```
 2. 通读通用工艺基线与 Remotion 协作指南：[Motion Studio Rules](./references/motion-studio-rules.md) + [Remotion 制作指南](./references/remotion-production.md)。
 3. 梳理原始想法/文稿与已有真实素材（后续放入 Remotion 项目的 `public/assets/`）：
@@ -105,19 +106,19 @@ python ./scripts/extract_ref_frames.py --video refs/reference.mp4 --out-dir buil
 1. **钉死摄影式唯一主体**，砍掉分散注意力的支线；
 2. **排查逻辑断点与确立作者情感底色**；
 3. **基于内容本身提出 2–3 套差异化风格与视觉母题提案**，与用户拍板方向（绝不局限于固定模板）；
-4. **对齐 Voice Studio 音色语气、画幅、大致时长与避雷红线**。
+4. **对齐旁白策略（草稿 `edge-tts` + 终版 MiniMax/豆包/Qwen3/Voice Studio）、画幅、大致时长与避雷红线**。
 
 收口产出 `build/grill_alignment.md` 并经用户确认后，再进入后续阶段。
 
-### Phase 4：Voice Studio 配音与 Remotion 帧数测算
+### Phase 4：极速草稿配音与 Remotion 帧数测算（Draft Mode）
 
-基于 `build/grill_alignment.md` 敲定的文案与情感语气，按 [Voice Studio 接入指南](./references/voice-studio.md) 将旁白直接生成到 Remotion 的 `public/audio/vo/`（优先 Voice Studio MCP，或运行本地 REST 脚本；无旁白片跳过此步）：
+基于 `build/grill_alignment.md` 敲定的文案与节奏，按 [两档极速配音管线](./references/tts-pipeline.md) 先用 **`--mode draft`（免费并发 `edge-tts`）** 在 2–4 秒内生成草稿旁白到 `public/audio/vo/`（无旁白片跳过此步；如果用户希望一步直接出云端终版，可直接传 `--mode final --provider minimax|doubao|qwen`）：
 
 ```bash
-python ./scripts/voice_studio_tts.py --script audio/vo_script.json --out-dir public/audio/vo --fps 30
+python ./scripts/tts_generate.py --mode draft --script audio/vo_script.json --out-dir public/audio/vo --fps 30
 ```
 
-读取 `public/audio/vo/vo_manifest.json` 获取每句精确 `duration_frames`、`suggested_start_frame` 与 `static_file_path`。
+读取 `public/audio/vo/vo_manifest.json` 获取每句精确 `duration_frames`、`suggested_start_frame` 与 `static_file_path`（如 `"audio/vo/s01_hook.mp3"`）。修改某几句文案后重跑会自动命中增量缓存，只重跑改动句。
 
 ### Phase 5：撰写导演简报（内容推导定稿风格 + 视觉世界观 + 帧轴分镜）
 
@@ -136,9 +137,9 @@ python ./scripts/voice_studio_tts.py --script audio/vo_script.json --out-dir pub
 3. **编写 Studio 可直接微调的场景与音轨**：加载 `remotion-interactivity` 与 `remotion-markup`（如涉及字幕/组件库/地图，按需加载 `remotion-captions` / `remotion-elements` / `remotion-maps`）：
    - 文字、卡片、路径用 `<Interactive.Div name="...">` / `<Interactive.Path name="...">`，**内联文案、内联样式、内联 `interpolate()`**，用 `translate`/`scale`/`rotate` 替代 `transform`；
    - 在 `src/Root.tsx` 中内联 `<Composition>` 元数据与 `defaultProps`（可配 Zod `schema` 暴露全局配色/文案控项）；
-   - 将 Voice Studio 旁白、BGM、SFX 作为独立 `<Sequence><Audio src={staticFile(...)} /></Sequence>` 排入时间轴，方便 Studio 内直接听音拖拽对齐。
+   - 将旁白（`staticFile('audio/vo/s01.mp3')`）、BGM、SFX 作为独立 `<Sequence><Audio ... /></Sequence>` 排入时间轴，方便 Studio 内直接听音拖拽对齐。
 
-### Phase 7：分层作品级视觉评审与 Remotion Studio 微调交接
+### Phase 7：分层作品级视觉评审、一键升终版配音与导出
 
 详细评审标准见 [Critique Loop](./references/critique-loop.md)：
 
@@ -148,7 +149,12 @@ python ./scripts/voice_studio_tts.py --script audio/vo_script.json --out-dir pub
    python ./scripts/remotion_preview.py --project-dir . --composition MainVideo --out-dir build/preview --times "1.5,5.2,11.0,18.5,26.0" --fps 30
    ```
 3. **作品级艺术与叙事评审**：读取 1–2 张接触表（`build/preview/contact_sheet_*.jpg`），聚焦**表现手法与主题契合度（30）、全片视觉连贯性（25）、作品整体吸引力（25）、风格辨识度与内容契合度（20）** + **Studio 可微调性**，写出 `build/critique_round_N.md`。
-4. **高杠杆迭代 & Studio 交接**：未达 `总分 >= 85` 时只做手法/构图/母题级改造（最多 2 轮）。达标后**交付运行中的 Remotion Studio 链接并说明可直接在 Studio 微调的项目**（字号、文案、色板、镜头停顿等）；**仅在用户明确要求导出 MP4 时**，加载 `remotion-render` 执行：
+4. **高杠杆迭代 & Studio 交接**：未达 `总分 >= 85` 时只做手法/构图/母题级改造（最多 2 轮）。达标后**交付运行中的 Remotion Studio 链接**供用户随时做细节微调。
+5. **一键升级终版配音（若草稿期使用了 `edge-tts`）**：当文案与镜头全部满意后，执行一条命令无缝替换为高质量云端终版（同名 `.mp3` 自动覆盖，按更新后的 `vo_manifest.json` 核对少量帧差即可）：
+   ```bash
+   python ./scripts/tts_generate.py --mode final --provider minimax --script audio/vo_script.json --out-dir public/audio/vo --fps 30
+   ```
+6. **按需导出最终 MP4**：仅在用户明确要求导出时，加载 `remotion-render` 执行：
    ```bash
    npx remotion render <CompositionId> out/video.mp4
    ```

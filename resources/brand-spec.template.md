@@ -24,7 +24,7 @@
 ## 4. 真实素材清单（Remotion 静态目录：`public/`）
 - [ ] `public/assets/logo.svg`（矢量 Logo，含浅色/深色反白版本，代码中用 `staticFile('assets/logo.svg')` 引用）
 - [ ] `public/assets/ui_*.png`（高清产品界面截图或组件图，建议 2x 分辨率）
-- [ ] `public/audio/voice_ref.wav`（可选：5–15 秒品牌人声克隆样本，供 Voice Studio 使用）
+- [ ] `public/audio/voice_ref.wav`（可选：5–15 秒品牌人声克隆样本，供云端克隆或本地 Voice Studio 使用）
 - [ ] `public/audio/bgm.mp3`（可选：指定 BPM 的背景音乐文件）
 
 ## 5. 品牌禁忌（Do Not）

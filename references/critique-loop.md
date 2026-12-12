@@ -71,7 +71,8 @@ python scripts/remotion_preview.py \
   - 评审通过后，确保 Remotion Studio 正在运行并把本机预览地址（如 `http://localhost:3000/<CompositionId>`）交给用户；
   - 简明列出**哪些内容可以在 Studio 里直接 5 秒改完**（例如双击改字、拖动轨道调气口、右侧 Props/Style 改色与缓动）；
   - **尊重用户微调**：用户手改后再让 Agent 改别的模块时，严禁覆盖用户改动；
-- **按需导出最终 MP4**（遵循 `remotion-best-practices` & `remotion-render`）：
+- **一键升终版配音 & 按需导出最终 MP4**（遵循 `remotion-best-practices` & `remotion-render`）：
+  - 若草稿期使用了 `edge-tts`，在用户确认文案与镜头全部满意后，运行 `python scripts/tts_generate.py --mode final --provider <minimax|doubao|qwen|voicestudio> --script audio/vo_script.json --out-dir public/audio/vo --fps 30` 无缝覆写同名 `.mp3`，并在 Remotion Studio 快速核对少量帧差；
   - 仅在用户明确要求导出（如“导出视频 / 渲染 MP4 / render”）时，才执行：
     ```bash
     npx remotion render <CompositionId> out/video.mp4
