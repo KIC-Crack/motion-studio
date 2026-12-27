@@ -8,7 +8,7 @@
 
 在编写任何场景组件前，必须先完成 **Phase 3 Grill Me 前置拷问（`build/grill_alignment.md`）**，再基于 `resources/directors-brief.template.md` 产出 `build/directors_brief.md`，确认：
 
-1. **已锁定分支与取舍**：`product-launch` / `knowledge-essay` / `storytelling`，主体与避雷红线已在 `build/grill_alignment.md` 拍板；
+1. **已锁定分支与取舍**：`product-launch` / `knowledge-essay` / `storytelling` / `ai-video`，主体与避雷红线已在 `build/grill_alignment.md` 拍板；
 2. **已完成内容驱动的五维风格推导**：量身定稿本片的专属视觉风格、材质（可映射到 `@remotion/effects`）、色彩情绪弧与视觉母题（Visual Motif）；
 3. **已锁定 Remotion 帧轴与评审锚点（`Anchor Frames`）**：
    - 商业短片核对 BPM 帧网格；知识/故事片核对 `vo_manifest.json` 实测帧数与留白；
@@ -51,7 +51,7 @@ python scripts/remotion_preview.py \
 | 评审维度 | 满分 | 核心追问（把 Token 花在这里！） |
 | :--- | :---: | :--- |
 | **1. 表现手法与主题契合度** | **30** | 这套视觉手法、构图、隐喻和动效风格，有没有把核心主体/思想/情绪真正“演”出来？是不是最贴切的表达方式，还是流于表面的文字配插画？ |
-| **2. 全片视觉连贯性与统一感** | **25** | 跨镜头的色彩体系、光影情绪弧、图形/特效质感、景别变化与视觉母题（Motif）是否浑然一体，像**同一部完整作品**而不是拼贴 PPT？ |
+| **2. 全片视觉连贯性与统一感** | **25** | 跨镜头的色彩体系、光影情绪弧、图形/特效质感、景别变化与视觉母题（Motif）是否浑然一体，像**同一部完整作品**而不是拼贴 PPT？（`ai-video` 分支重点核查：跨镜头主角长相/服饰/道具是否保持一致，不同生成片段经 Remotion 调色后影调是否融为一体） |
 | **3. 作品整体吸引力与推力** | **25** | 开头有没有钩子？中段有没有节奏起伏与视觉惊喜？结尾有没有顿悟、记忆点或余韵？ |
 | **4. 风格辨识度与内容契合度** | **20** | 画面是否精准落地了**导演简报中由内容推导出的专属风格**，既有鲜明辨识度与作者/品牌气质，又彻底摆脱模板感？ |
 
@@ -71,8 +71,9 @@ python scripts/remotion_preview.py \
   - 评审通过后，确保 Remotion Studio 正在运行并把本机预览地址（如 `http://localhost:3000/<CompositionId>`）交给用户；
   - 简明列出**哪些内容可以在 Studio 里直接 5 秒改完**（例如双击改字、拖动轨道调气口、右侧 Props/Style 改色与缓动）；
   - **尊重用户微调**：用户手改后再让 Agent 改别的模块时，严禁覆盖用户改动；
-- **一键升终版配音 & 按需导出最终 MP4**（遵循 `remotion-best-practices` & `remotion-render`）：
-  - 若草稿期使用了 `edge-tts`，在用户确认文案与镜头全部满意后，运行 `python scripts/tts_generate.py --mode final --provider <minimax|doubao|qwen|voicestudio> --script audio/vo_script.json --out-dir public/audio/vo --fps 30` 无缝覆写同名 `.mp3`，并在 Remotion Studio 快速核对少量帧差；
+- **一键升终版资产 & 按需导出最终 MP4**（遵循 `remotion-best-practices` & `remotion-render`）：
+  - 外部旁白草稿升级终版：`python scripts/tts_generate.py --mode final --provider <minimax|doubao|qwen|voicestudio> --script audio/vo_script.json --out-dir public/audio/vo --fps 30`；
+  - `ai-video` 分支 768P 草稿升级 2K 终版（仅需重抽问题镜头时加 `--shots shot_03 --force`）：`python scripts/video_gen.py --manifest video/shots_manifest.json --mode final --out-dir public/clips`；
   - 仅在用户明确要求导出（如“导出视频 / 渲染 MP4 / render”）时，才执行：
     ```bash
     npx remotion render <CompositionId> out/video.mp4

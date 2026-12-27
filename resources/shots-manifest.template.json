@@ -1,0 +1,42 @@
+{
+  "provider": "minimax-h3",
+  "api_version": "v2",
+  "fps": 24,
+  "aspect_ratio": "16:9",
+  "draft": {
+    "model": "MiniMax-H3-Highspeed",
+    "resolution": "768P"
+  },
+  "final": {
+    "model": "MiniMax-H3",
+    "resolution": "2K"
+  },
+  "shared_references": [
+    {
+      "tag": "@Image1",
+      "type": "image",
+      "path": "public/refs/protagonist.png",
+      "note": "主角定妆参考图（保持全片人物与服化一致）"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "duration": 6,
+      "audio_mode": "native",
+      "first_frame": "",
+      "last_frame": "",
+      "references": ["@Image1"],
+      "prompt": "Wide establishing shot at dusk in a quiet rain-slicked alley. @Image1 stands beneath a warm amber streetlamp, looking up as rain begins to fall. Anamorphic 35mm cinema look, subtle film grain, slow dolly push-in. Audio: gentle rain pattering on asphalt, distant low city hum."
+    },
+    {
+      "id": "shot_02",
+      "duration": 6,
+      "audio_mode": "native",
+      "first_frame": "",
+      "last_frame": "",
+      "references": ["@Image1"],
+      "prompt": "Medium close-up of @Image1 turning slowly toward camera, warm tungsten key light contrasting with cool blue rain shadows, subtle breath in cold air. Shallow depth of field, handheld micro-movement. Audio: quiet exhale, soft distant thunder."
+    }
+  ]
+}

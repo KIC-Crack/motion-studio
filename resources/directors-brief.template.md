@@ -1,15 +1,16 @@
-# Director's Brief（导演简报模板 — 三分支通用）
+# Director's Brief（导演简报模板 — 四分支通用）
 
-> 在编写任何动画代码前完成本文件并保存至 `build/directors_brief.md`。本简报的核心职责之一，就是**专门分析本次要表达的内容，从而生长出独属于这部作品的视觉风格与手法**（严禁从固定预设里机械套用）。
+> 在编写任何动画代码或调用视频生成模型前完成本文件并保存至 `build/directors_brief.md`。本简报的核心职责之一，就是**专门分析本次要表达的内容，从而生长出独属于这部作品的视觉风格与手法**（严禁从固定预设里机械套用）。
 
 ## 1. 分支与基础规格
-- **所属分支（必选其一）**：`product-launch` | `knowledge-essay` | `storytelling`
+- **所属分支（必选其一）**：`product-launch` | `knowledge-essay` | `storytelling` | `ai-video`
 - **片名 / 主题**：`<Video Title>`
-- **画布尺寸与帧率**：`1920x1080`（或 `1080x1920`），`30 fps`（商业高帧率动效可选 `60 fps`）
+- **画布尺寸与帧率**：`1920x1080`（或 `1080x1920`），`30 fps`（商业高帧率可选 `60 fps`；`ai-video` MiniMax H3 电影感推荐 `24 fps`）
 - **Remotion Composition ID**：`<e.g. MainVideo>`（每幕可按需拆为 Connected Composition 便于在 Studio 独立微调）
 - **时间轴驱动模式**：
   - `product-launch`：BPM 节拍驱动（`BPM = 120`，30fps 下单拍 `15` 帧 / 60fps 下单拍 `30` 帧）
   - `knowledge-essay` / `storytelling`：旁白语流驱动（基于 `public/audio/vo/vo_manifest.json` 实测帧数 + 呼吸留白；草稿期 `edge-tts` 测轴，终版一键升级）
+  - `ai-video`：分镜片段驱动（基于 `public/clips/clips_manifest.json` 实测时长，每镜首尾预留 `0.3–0.5s` 剪辑余量供 Studio 裁剪；明确原生声画 / 外部旁白模式）
 - **总时长**：`<e.g. 60.0s>`
 - **资产/风格文档**：`brand-spec.md`（商业分支）或由下方第 3 节推导沉淀的 `visual-world.md`（知识/故事分支）
 - **前置拷问对齐依据**：`build/grill_alignment.md`（必读：承接 Grill Me 拍板的主体、取舍、情感底色与风格方向）
@@ -41,6 +42,7 @@
    - **为什么这段内容非用这套风格不可**：`<2–3 句论证：它如何放大主体、建立连贯性并抓住观众？>`
    - **核心视觉母题（Visual Motif & Callback）**：`<贯穿全片的 1 个视觉符号/意象，以及开场 → 中段演变 → 结尾呼应方式>`
    - **是否需要 3D 建模（可选，`wrong-nebula/sculta`）**：`<不需要 / 需要：列出 3D 物件清单及落地形态（<ThreeCanvas> 实时 .glb / 零 WebGL 静帧 .png / 蓝图描边 .svg）>`
+   - **是否需要 AI 视频生成分镜（`ai-video` 必写，其他分支按需）**：`<不需要 / 需要：首选模型如 MiniMax H3、一致性参考资产清单 public/refs/（@Image1 等）、768P 草稿→2K 终版策略、声音模式 native/muted/mixed>`
 
 *(知识/故事分支完成本节推导后，将具体色板、字体、材质与情绪弧参数同步固化至 `visual-world.md`，作为编码阶段的统一美术圣经。)*
 

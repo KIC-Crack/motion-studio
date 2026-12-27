@@ -30,6 +30,15 @@
 
 ---
 
+## 模式三：AI 视频原生声画与混合轨（适用于 `ai-video`）
+
+新一代全模态视频生成模型（如 **MiniMax H3**）会输出带原生 32kHz 立体声（对白 + 环境音 + 动作音效）的 `.mp4`。在 Remotion 中通过 `@remotion/media` 的 `<Video>` 精准控制声画平衡，**严禁原生对白与外部旁白撞车**：
+- **全原生声画**：保留 `<Video volume={1.0} />`，BGM 压低至 `0.12–0.22` 做情绪托底，转场处用短音频淡入淡出消除切点底噪跳变；
+- **外部旁白主导**：对 `<Video muted />` 或设 `volume={0.10–0.18}` 仅留微弱环境氛围，由 `public/audio/vo/*.mp3` 承担主叙事；
+- **混合交替**：在 `clips_manifest.json` 标记每镜 `audio_mode`（`native` / `muted` / `ambient`），按镜头切换人声主导权。
+
+---
+
 ## Remotion 多轨音频编排参考（`@remotion/media`）
 
 所有音频文件置于项目 `public/audio/` 下，用 `staticFile()` 引用（高级裁剪、淡入淡出、倍速见 `remotion-markup` 的 `audio.md` 与 `sfx.md`）：
